@@ -95,13 +95,94 @@
 
 -- Drop existing tables, so you'll start fresh each time this script is run.
 -- TODO!
+DROP TABLE IF EXISTS performances;
+DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS studios;
+DROP TABLE IF EXISTS actors;
+DROP TABLE IF EXISTS agents;
 
 -- Create new tables, according to your domain model
 -- TODO!
+CREATE TABLE agents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT
+);
+
+CREATE TABLE studios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT
+);
+
+CREATE TABLE movies (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT,
+  year_released INTEGER,
+  rating TEXT,
+  studio_id INTEGER
+);
+
+CREATE TABLE actors (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  agent_id INTEGER
+);
+
+CREATE TABLE performances (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  movie_id INTEGER,
+  actor_id INTEGER,
+  character_name TEXT
+);
 
 -- Insert data into your database that reflects the sample data shown above
 -- Use hard-coded foreign key IDs when necessary
 -- TODO!
+INSERT INTO studios (name) VALUES ('Warner Bros.');
+
+INSERT INTO movies (title, year_released, rating, studio_id) VALUES ('Batman Begins', 2005, 'PG-13', 1);
+INSERT INTO movies (title, year_released, rating, studio_id) VALUES ('The Dark Knight', 2008, 'PG-13', 1);
+INSERT INTO movies (title, year_released, rating, studio_id) VALUES ('The Dark Knight Rises', 2012, 'PG-13', 1);
+
+INSERT INTO agents (name) VALUES ('WME');
+INSERT INTO agents (name) VALUES ('42M&P');
+INSERT INTO agents (name) VALUES ('CAA');
+INSERT INTO agents (name) VALUES ('UTA');
+INSERT INTO agents (name) VALUES ('IAG');
+INSERT INTO agents (name) VALUES ('AMA');
+INSERT INTO agents (name) VALUES ('UA');
+INSERT INTO agents (name) VALUES ('360');
+
+INSERT INTO actors (name, agent_id) VALUES ('Christian Bale',1);
+INSERT INTO actors (name, agent_id) VALUES ('Michael Caine',2);
+INSERT INTO actors (name, agent_id) VALUES ('Liam Neeson',3);
+INSERT INTO actors (name, agent_id) VALUES ('Katie Holmes',4);
+INSERT INTO actors (name, agent_id) VALUES ('Gary Oldman',5);
+INSERT INTO actors (name, agent_id) VALUES ('Heath Ledger',6);
+INSERT INTO actors (name, agent_id) VALUES ('Aaron Eckhart',3);
+INSERT INTO actors (name, agent_id) VALUES ('Maggie Gyllenhaal',1);
+INSERT INTO actors (name, agent_id) VALUES ('Tom Hardy',7);
+INSERT INTO actors (name, agent_id) VALUES ('Joseph Gordon-Levitt',1);
+INSERT INTO actors (name, agent_id) VALUES ('Anne Hathaway',8);
+
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (1, 1, 'Bruce Wayne');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (1, 2, 'Alfred');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (1, 3, 'Ra''s Al Ghul');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (1, 4, 'Rachel Dawes');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (1, 5, 'Commissioner Gordon');
+
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (2, 1, 'Bruce Wayne');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (2, 6, 'Joker');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (2, 7, 'Harvey Dent');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (2, 2, 'Alfred');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (2, 8, 'Rachel Dawes');
+
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (3, 1, 'Bruce Wayne');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (3, 5, 'Commissioner Gordon');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (3, 9, 'Bane');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (3, 10, 'John Blake');
+INSERT INTO performances (movie_id, actor_id, character_name) VALUES (3, 11, 'Selina Kyle');
+
+UPDATE actors SET agent_id = 1 WHERE id = 1;
 
 -- Prints a header for the movies output
 .print "Movies"
@@ -110,6 +191,9 @@
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
+SELECT movies.title, movies.year_released, movies.rating, studios.name
+FROM movies
+JOIN studios ON movies.studio_id = studios.id;
 
 -- Example output:
 -- Movies
@@ -126,6 +210,11 @@
 
 -- ***TODO!***
 -- The SQL statement for the cast output goes here.
+SELECT movies.title, actors.name, performances.character_name
+FROM performances
+JOIN movies ON performances.movie_id = movies.id
+JOIN actors ON performances.actor_id = actors.id
+ORDER BY movies.id;
 
 -- Example output:
 -- Top Cast
@@ -154,6 +243,9 @@
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
+SELECT actors.name
+FROM actors
+WHERE actors.agent_id = 1;
 
 -- Example output:
 -- Represented by agent
